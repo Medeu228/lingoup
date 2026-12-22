@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>LingoUp — презентация</title>
+<!--
+  Исходник презентации docs/presentation.pdf.
+  Как обновить PDF: откройте этот файл в Google Chrome → Ctrl+P →
+  Принтер «Сохранить как PDF» → Поля: «Нет» → включите «Фон» (Background graphics)
+  → Сохранить как docs/presentation.pdf.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #1f2d3d;
+    --muted: #5b6b7b;
+    --green: #22a05a;
+    --green-dark: #1d7f49;
+    --mint: #dff5e7;
+    --yellow: #ffc83d;
+    --peach: #ffe4cc;
+    --lavender: #e6e0fb;
+    --line: #dbe6ee;
+    --paper: #f7faf8;
+  }
+  html, body { background: #cfd8d2; }
+  body {
+    font-family: Manrope, Inter, "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 1280px;
+    height: 720px;
+    padding: 64px 80px;
+    background: var(--paper);
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    display: flex;
+    flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  @media screen { .slide { margin: 24px auto; box-shadow: 0 10px 40px #0002; } }
+
+  .kicker {
+    font-size: 18px; font-weight: 800; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--green-dark); margin-bottom: 14px;
+  }
+  h1 { font-size: 72px; font-weight: 800; line-height: 1.02; letter-spacing: -0.02em; }
+  h2 { font-size: 44px; font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; margin-bottom: 28px; }
+  p.lead { font-size: 24px; line-height: 1.45; color: var(--muted); max-width: 760px; }
+  .num {
+    position: absolute; right: 80px; bottom: 40px;
+    font-size: 15px; font-weight: 700; color: #9aa9b5;
+  }
+  code, .mono { font-family: Consolas, "DejaVu Sans Mono", "Courier New", monospace; }
+
+  /* Слайд 1 */
+  .s1 { background: var(--mint); justify-content: space-between; }
+  .s1 .sun {
+    position: absolute; right: -60px; top: -60px; width: 420px; height: 420px;
+    border-radius: 50%; background: var(--yellow);
+  }
+  .s1 .owl { position: absolute; right: 120px; top: 120px; font-size: 200px; line-height: 1; }
+  .s1 h1 span { color: var(--green-dark); }
+  .team {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  }
+  .member {
+    background: #fff; border-radius: 18px; padding: 18px 20px;
+    border: 1px solid #c8e6d3;
+  }
+  .member b { display: block; font-size: 20px; margin-bottom: 6px; }
+  .member span { font-size: 15px; color: var(--muted); line-height: 1.35; display: block; }
+  .stack { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+  .chip {
+    background: #fff; border-radius: 40px; padding: 8px 16px;
+    font-size: 16px; font-weight: 700; border: 1px solid #c8e6d3;
+  }
+
+  /* Слайд 2 — демо */
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 8px; }
+  .step {
+    background: #fff; border: 1px solid var(--line); border-radius: 20px;
+    padding: 28px 24px 32px; position: relative;
+  }
+  .step .n {
+    width: 44px; height: 44px; border-radius: 50%; background: var(--yellow);
+    display: grid; place-items: center; font-weight: 800; font-size: 20px; margin-bottom: 16px;
+  }
+  .step b { display: block; font-size: 23px; margin-bottom: 10px; line-height: 1.25; }
+  .step span { font-size: 18.5px; color: var(--muted); line-height: 1.45; display: block; }
+  .arch {
+    margin-top: auto; display: flex; align-items: center; gap: 16px;
+    font-size: 20px; font-weight: 800;
+  }
+  .box {
+    padding: 16px 24px; border-radius: 16px; background: #fff; border: 2px solid var(--line);
+  }
+  .box small { display: block; font-size: 14px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+  .box.g { border-color: var(--green); }
+  .arrow { color: var(--green-dark); font-size: 28px; }
+
+  /* Слайд 3 — таблицы */
+  .tables { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .tbl { background: #fff; border-radius: 20px; border: 1px solid var(--line); overflow: hidden; }
+  .tbl-head {
+    padding: 16px 24px; font-size: 22px; font-weight: 800; color: #fff;
+    background: var(--green-dark); display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .tbl-head small { font-size: 15px; font-weight: 600; opacity: 0.85; }
+  .row {
+    display: grid; grid-template-columns: 130px 140px 1fr; gap: 10px;
+    padding: 8px 24px; font-size: 15.5px; border-bottom: 1px solid #eef3f6; align-items: baseline;
+  }
+  .row:last-child { border-bottom: 0; }
+  .row .f { font-weight: 800; }
+  .row .t { color: var(--green-dark); font-weight: 700; }
+  .row .r { color: var(--muted); }
+  .note { margin-top: 20px; font-size: 18px; color: var(--muted); }
+  .note b { color: var(--ink); }
+
+  /* Слайд 4 — маршруты */
+  .routes { display: grid; gap: 12px; }
+  .route {
+    display: grid; grid-template-columns: 110px 300px 1fr 150px; align-items: center; gap: 18px;
+    background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px 22px;
+    font-size: 19px;
+  }
+  .method {
+    font-weight: 800; font-size: 16px; text-align: center; padding: 6px 0; border-radius: 10px;
+  }
+  .get { background: var(--mint); color: var(--green-dark); }
+  .post { background: var(--peach); color: #9a4b0b; }
+  .del { background: #fde3e3; color: #a22a2a; }
+  .route .path { font-weight: 700; font-size: 19px; }
+  .route .what { color: var(--muted); font-size: 18px; }
+  .route .code { font-weight: 800; text-align: right; font-size: 18px; }
+  .safety { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+  .safety div {
+    background: var(--lavender); border-radius: 16px; padding: 16px 20px; font-size: 16px; line-height: 1.4;
+  }
+  .safety b { display: block; font-size: 18px; margin-bottom: 4px; }
+
+  /* Слайд 5 — итоги */
+  .s5 { background: var(--ink); color: #fff; }
+  .s5 .kicker { color: var(--yellow); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .col { background: #ffffff10; border: 1px solid #ffffff22; border-radius: 22px; padding: 28px 30px; }
+  .col h3 { font-size: 26px; margin-bottom: 18px; }
+  .col ul { list-style: none; display: grid; gap: 14px; }
+  .col li { font-size: 19px; line-height: 1.45; padding-left: 28px; position: relative; color: #dfe7ee; }
+  .col li::before { content: "→"; position: absolute; left: 0; color: var(--yellow); font-weight: 800; }
+  .thanks { margin-top: auto; display: flex; justify-content: space-between; align-items: end; }
+  .thanks big { font-size: 40px; font-weight: 800; }
+  .thanks span { font-size: 18px; color: #b8c6d2; }
+  .s5 .num { color: #6f8293; }
+</style>
+</head>
+<body>
+
+<!-- 1 · Идея и команда (30 секунд) -->
+<section class="slide s1">
+  <div class="sun"></div>
+  <div class="owl">🦉</div>
+  <div>
+    <p class="kicker">Final Assessment · CSS 2001</p>
+    <h1>Lingo<span>Up</span></h1>
+    <p class="lead" style="margin-top:18px;max-width:640px">
+      Онлайн-школа английского для студентов и школьников: выбрать курс по уровню,
+      потренироваться в мини-тестах и записаться на первый урок.
+    </p>
+    <div class="stack">
+      <span class="chip">HTML · CSS · JavaScript</span>
+      <span class="chip">Node.js + Express</span>
+      <span class="chip">PostgreSQL</span>
+    </div>
+  </div>
+  <div class="team">
+    <div class="member"><b>Участник 1</b><span>Сервер Express, подключение к базе, настройки</span></div>
+    <div class="member"><b>Участник 2</b><span>Таблицы, seed-данные, маршруты курсов</span></div>
+    <div class="member"><b>Участник 3</b><span>Каталог с сервера, добавление и удаление курсов</span></div>
+    <div class="member"><b>Участник 4</b><span>Заявки: форма, маршруты, админ-страница</span></div>
+  </div>
+</section>
+
+<!-- 2 · Что покажем в демо (2 мин 30 с, живое демо в браузере) -->
+<section class="slide">
+  <p class="kicker">Живое демо</p>
+  <h2>Путь данных: от базы до экрана и обратно</h2>
+  <div class="flow">
+    <div class="step"><div class="n">1</div><b>Каталог из базы</b><span>12 курсов приходят из PostgreSQL через <code>fetch</code>. Поиск и фильтр работают как раньше.</span></div>
+    <div class="step"><div class="n">2</div><b>Заявка с ошибкой</b><span>Пустое имя и неверный email — сообщения под полями, запрос не уходит.</span></div>
+    <div class="step"><div class="n">3</div><b>Правильная заявка</b><span>POST на сервер → 201 → заявка сразу видна в админ-панели.</span></div>
+    <div class="step"><div class="n">4</div><b>Новый курс</b><span>Добавляем курс в админке — он появляется в каталоге. Всё остаётся после перезапуска.</span></div>
+  </div>
+  <div class="arch">
+    <div class="box">Браузер<small>HTML · CSS · JS · fetch</small></div>
+    <span class="arrow">⇄</span>
+    <div class="box g">Express :3000<small>5 маршрутов · JSON</small></div>
+    <span class="arrow">⇄</span>
+    <div class="box g">PostgreSQL<small>courses · applications</small></div>
+  </div>
+  <span class="num">2 / 5</span>
+</section>
+
+<!-- 3 · Под капотом: две таблицы -->
+<section class="slide">
+  <p class="kicker">Под капотом · База данных</p>
+  <h2>Две таблицы с проверками на уровне базы</h2>
+  <div class="tables">
+    <div class="tbl">
+      <div class="tbl-head">courses <small>12 курсов в seed.sql</small></div>
+      <div class="row"><span class="f">id</span><span class="t mono">SERIAL</span><span class="r">PRIMARY KEY</span></div>
+      <div class="row"><span class="f">title</span><span class="t mono">VARCHAR(100)</span><span class="r">NOT NULL</span></div>
+      <div class="row"><span class="f">level</span><span class="t mono">VARCHAR(2)</span><span class="r">CHECK A1 … C2</span></div>
+      <div class="row"><span class="f">category</span><span class="t mono">VARCHAR(20)</span><span class="r">CHECK для фильтра</span></div>
+      <div class="row"><span class="f">price</span><span class="t mono">INTEGER</span><span class="r">CHECK (price &gt; 0)</span></div>
+      <div class="row"><span class="f">lessons</span><span class="t mono">INTEGER</span><span class="r">CHECK (lessons &gt; 0)</span></div>
+      <div class="row"><span class="f">emoji, color</span><span class="t mono">VARCHAR</span><span class="r">вид карточки</span></div>
+      <div class="row"><span class="f">description</span><span class="t mono">TEXT</span><span class="r">NOT NULL</span></div>
+      <div class="row"><span class="f">created_at</span><span class="t mono">TIMESTAMP</span><span class="r">DEFAULT NOW()</span></div>
+    </div>
+    <div class="tbl">
+      <div class="tbl-head">applications <small>заявки с формы</small></div>
+      <div class="row"><span class="f">id</span><span class="t mono">SERIAL</span><span class="r">PRIMARY KEY</span></div>
+      <div class="row"><span class="f">name</span><span class="t mono">VARCHAR(100)</span><span class="r">NOT NULL, ≥ 2 символа</span></div>
+      <div class="row"><span class="f">email</span><span class="t mono">VARCHAR(150)</span><span class="r">NOT NULL</span></div>
+      <div class="row"><span class="f">level</span><span class="t mono">VARCHAR(50)</span><span class="r">NOT NULL</span></div>
+      <div class="row"><span class="f">start_date</span><span class="t mono">DATE</span><span class="r">дата первого урока</span></div>
+      <div class="row"><span class="f">message</span><span class="t mono">TEXT</span><span class="r">CHECK ≤ 300 символов</span></div>
+      <div class="row"><span class="f">created_at</span><span class="t mono">TIMESTAMP</span><span class="r">DEFAULT NOW()</span></div>
+    </div>
+  </div>
+  <p class="note"><b>Почему так:</b> цена — целое число в тенге, поэтому INTEGER; дата урока без времени — DATE; длинный текст — TEXT.</p>
+  <span class="num">3 / 5</span>
+</section>
+
+<!-- 4 · Под капотом: пять маршрутов -->
+<section class="slide">
+  <p class="kicker">Под капотом · Сервер</p>
+  <h2>Пять маршрутов, все отвечают JSON</h2>
+  <div class="routes">
+    <div class="route"><span class="method get">GET</span><span class="path mono">/api/courses</span><span class="what">все курсы для каталога</span><span class="code">200</span></div>
+    <div class="route"><span class="method post">POST</span><span class="path mono">/api/courses</span><span class="what">добавить курс (админка)</span><span class="code">201 / 400</span></div>
+    <div class="route"><span class="method del">DELETE</span><span class="path mono">/api/courses/:id</span><span class="what">удалить курс (админка)</span><span class="code">204 / 404</span></div>
+    <div class="route"><span class="method post">POST</span><span class="path mono">/api/applications</span><span class="what">сохранить заявку из формы</span><span class="code">201 / 400</span></div>
+    <div class="route"><span class="method get">GET</span><span class="path mono">/api/applications</span><span class="what">все заявки (админка)</span><span class="code">200</span></div>
+  </div>
+  <div class="safety">
+    <div><b>Проверка дважды</b>в браузере и снова на сервере: пустое имя → 400 «Name is required»</div>
+    <div><b>Плейсхолдеры $1, $2</b>данные посетителя не вклеиваются в SQL — нет SQL-инъекций</div>
+    <div><b>Пароль в .env</b>.env и node_modules в .gitignore, на GitHub только .env.example</div>
+  </div>
+  <span class="num">4 / 5</span>
+</section>
+
+<!--
+  Слайд «Что мы исправили» — добавьте, если в замечаниях к Midterm 1 или 2 были ошибки
+  (уберите <!- - и - -> вокруг секции, впишите свои пункты и поменяйте номера слайдов).
+
+<section class="slide">
+  <p class="kicker">Исправления</p>
+  <h2>Что мы исправили по замечаниям</h2>
+  <div class="routes">
+    <div class="route"><span class="method get">Было</span><span class="path">…</span><span class="what">Стало: …</span><span class="code">файл</span></div>
+  </div>
+</section>
+-->
+
+<!-- 5 · Итоги (30 секунд) -->
+<section class="slide s5">
+  <p class="kicker">Итоги</p>
+  <h2>Что было сложнее всего и чему научились</h2>
+  <div class="cols">
+    <div class="col">
+      <h3>Сложнее всего</h3>
+      <ul>
+        <li>Связать фронтенд и сервер: fetch, статусы ответа и проверка <code>response.ok</code></li>
+        <li>Не потерять Midterm 2: поиск, фильтр и сортировка теперь работают с данными из базы</li>
+        <li>Дата урока: часовой пояс UTC+5 сдвигал день при переводе в JSON</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>Чему научились</h3>
+      <ul>
+        <li>Строить REST API на Express и отвечать правильными кодами 200, 201, 204, 400, 404</li>
+        <li>Проектировать таблицы с NOT NULL и CHECK и защищаться от SQL-инъекций</li>
+        <li>Хранить секреты в .env и работать вчетвером в одном репозитории</li>
+      </ul>
+    </div>
+  </div>
+  <div class="thanks">
+    <big>Спасибо! Ваши вопросы 🦉</big>
+    <span>LingoUp · localhost:3000</span>
+  </div>
+  <span class="num">5 / 5</span>
+</section>
+
+</body>
+</html>

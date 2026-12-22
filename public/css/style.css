@@ -1,0 +1,1459 @@
+
+/* ==========================================
+   1. COLORS AND BASIC SETTINGS
+   ========================================== */
+
+:root {
+    --dark: #203047;
+    --green: #48b86a;
+    --green-dark: #228b4a;
+    --muted: #627384;
+    --bg: #f8fbf9;
+    --line: #dce9e2;
+    --soft: #e9f7ed;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Manrope, Arial, sans-serif;
+    color: var(--dark);
+    background: var(--bg);
+    line-height: 1.65;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+h1,
+h2,
+h3 {
+    font-family: Unbounded, Arial, sans-serif;
+    line-height: 1.3;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+    outline: 3px solid #ffc44d;
+    outline-offset: 3px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+
+/* ==========================================
+   2. HEADER AND NAVIGATION
+   ========================================== */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: white;
+    border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-family: Unbounded, sans-serif;
+    color: var(--green-dark);
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.nav-list {
+    display: flex;
+    gap: 36px;
+}
+
+.nav-link {
+    font-weight: 800;
+    padding: 8px 0;
+    border-bottom: 3px solid transparent;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    border-color: #ffbf43;
+}
+
+.header-action {
+    color: var(--green-dark);
+    font-weight: 800;
+}
+
+.burger {
+    display: none;
+    border: 0;
+    background: none;
+}
+
+/* Кнопка смены темы (R2) */
+.theme-toggle {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--soft);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.theme-toggle:hover {
+    transform: rotate(20deg);
+}
+
+
+/* ==========================================
+   3. BUTTONS
+   ========================================== */
+
+.button {
+    display: inline-block;
+    border: 0;
+    background: #ffc344;
+    color: var(--dark);
+    border-radius: 40px;
+    padding: 16px 30px;
+    font: 800 1rem Manrope, sans-serif;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.button:hover {
+    background: #ffb51d;
+    transform: translateY(-2px);
+}
+
+.eyebrow {
+    display: inline-block;
+    color: var(--green-dark);
+    font-weight: 800;
+    margin-bottom: 16px;
+}
+
+
+/* ==========================================
+   4. HERO SECTION
+   ========================================== */
+
+.hero {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    padding: 85px 0;
+}
+
+.hero-inner {
+    display: flex;
+    align-items: center;
+    gap: 70px;
+}
+
+.hero-text,
+.hero-art {
+    flex: 1;
+    min-width: 0;
+}
+
+.hero-title {
+    font-size: clamp(2.4rem, 4.2vw, 4rem);
+    margin-bottom: 24px;
+}
+
+.hero-title em {
+    color: var(--green-dark);
+    font-style: normal;
+}
+
+.hero-subtitle {
+    color: var(--muted);
+    font-size: 1.15rem;
+    max-width: 520px;
+    margin-bottom: 32px;
+}
+
+.hero-note {
+    margin-top: 24px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+
+/* ==========================================
+   5. HERO ILLUSTRATION
+   ========================================== */
+
+.hero-art {
+    height: 390px;
+    position: relative;
+    background: linear-gradient(145deg, #d5f4df, #a9e4be);
+    border-radius: 36px;
+    overflow: hidden;
+}
+
+.art-sun {
+    position: absolute;
+    width: 145px;
+    height: 145px;
+    background: #ffce64;
+    border-radius: 50%;
+    right: 30px;
+    top: 28px;
+}
+
+.art-owl {
+    position: absolute;
+    font-size: 11rem;
+    left: 27%;
+    top: 22%;
+    filter: drop-shadow(0 12px 8px #5c9d7455);
+}
+
+.art-bubble {
+    position: absolute;
+    background: #fff;
+    border: 2px solid #d7ecdf;
+    border-radius: 20px;
+    padding: 12px 19px;
+    font-weight: 800;
+    box-shadow: 0 8px 20px #31694c25;
+}
+
+.art-hello {
+    top: 18%;
+    left: 8%;
+}
+
+.art-star {
+    right: 5%;
+    bottom: 16%;
+}
+
+.art-book {
+    position: absolute;
+    bottom: 12%;
+    left: 12%;
+    font-size: 3.5rem;
+}
+
+
+/* ==========================================
+   6. GENERAL SECTIONS
+   ========================================== */
+
+.section {
+    padding: 90px 0;
+}
+
+.section-light {
+    background: var(--soft);
+}
+
+.section-title {
+    font-size: 2.2rem;
+    margin-bottom: 38px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading .section-title {
+    margin-bottom: 12px;
+}
+
+.section-heading p,
+.muted {
+    color: var(--muted);
+}
+
+
+/* ==========================================
+   7. COURSE CARDS
+   ========================================== */
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.card {
+    width: calc((100% - 48px) / 3);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    overflow: hidden;
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-visual {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    font-size: 6rem;
+}
+
+.card-visual span {
+    position: absolute;
+    right: 20px;
+    top: 18px;
+    background: #fff;
+    border-radius: 20px;
+    padding: 3px 13px;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.mint {
+    background: #c8efda;
+}
+
+.peach {
+    background: #ffe0bc;
+}
+
+.lavender {
+    background: #ded9fa;
+}
+
+.card-body {
+    padding: 25px;
+}
+
+.card-body h3 {
+    font-size: 1.08rem;
+    margin-bottom: 12px;
+}
+
+.card-body p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.card-body a {
+    font-weight: 800;
+    color: var(--green-dark);
+}
+
+
+/* ==========================================
+   8. FEATURES
+   ========================================== */
+
+.features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+}
+
+.feature {
+    width: calc((100% - 84px) / 4);
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 14px;
+}
+
+.feature h3 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
+.feature p {
+    color: var(--muted);
+}
+
+
+/* ==========================================
+   9. PAGE HEADER
+   ========================================== */
+
+.page-header {
+    background: #d9f2e2;
+    padding: 72px 0;
+}
+
+.page-header h1 {
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+}
+
+.page-header p {
+    color: #4c665a;
+    font-size: 1.1rem;
+}
+
+
+/* ==========================================
+   10. LEARNING STEPS
+   ========================================== */
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.step {
+    background: white;
+    border: 1px solid var(--line);
+    padding: 30px;
+    border-radius: 20px;
+}
+
+.step span {
+    font-family: Unbounded, sans-serif;
+    font-size: 2rem;
+    color: var(--green-dark);
+}
+
+.step h3 {
+    font-size: 1rem;
+    margin: 18px 0 10px;
+}
+
+.step p {
+    color: var(--muted);
+}
+
+
+/* ==========================================
+   11. COURSE DETAILS
+   ========================================== */
+
+.course-row {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    margin-bottom: 65px;
+    scroll-margin-top: 110px;
+}
+
+.course-row:last-child {
+    margin-bottom: 0;
+}
+
+.course-row.reverse {
+    flex-direction: row-reverse;
+}
+
+.course-illustration,
+.course-copy {
+    flex: 1;
+    min-width: 0;
+}
+
+.course-illustration {
+    height: 300px;
+    border-radius: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    font-size: 9rem;
+}
+
+.course-illustration small {
+    position: absolute;
+    bottom: 20px;
+    right: 25px;
+    font-size: 1rem;
+    font-family: Unbounded, sans-serif;
+    color: #344d42;
+}
+
+.course-copy h3 {
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+}
+
+.course-copy p {
+    color: var(--muted);
+}
+
+.course-copy ul {
+    margin: 20px 0 26px;
+}
+
+.course-copy li {
+    margin-bottom: 7px;
+}
+
+.course-copy li::before {
+    content: "✓ ";
+    color: var(--green-dark);
+    font-weight: 900;
+}
+
+
+/* ==========================================
+   12. COURSE TABLE
+   ========================================== */
+
+.table-wrap {
+    overflow-x: auto;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+}
+
+table {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+    background: white;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--line);
+}
+
+th {
+    background: var(--green-dark);
+    color: white;
+}
+
+
+/* ==========================================
+   13. CONTACT PAGE
+   ========================================== */
+
+.contacts {
+    display: flex;
+    align-items: flex-start;
+    gap: 48px;
+}
+
+.contact-form {
+    flex: 2;
+}
+
+.contact-info {
+    flex: 1;
+    background: var(--soft);
+    padding: 32px;
+    border-radius: 22px;
+}
+
+.contact-form h2,
+.contact-info h2 {
+    font-size: 1.45rem;
+    margin-bottom: 12px;
+}
+
+.contact-form > .muted {
+    margin-bottom: 22px;
+}
+
+.form-row {
+    display: flex;
+    gap: 18px;
+}
+
+.form-field {
+    flex: 1;
+    margin-bottom: 20px;
+}
+
+.form-field label {
+    display: block;
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    border: 1px solid #c8d9d0;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font: 1rem Manrope, sans-serif;
+    background: white;
+    color: var(--dark);
+}
+
+.info-icon {
+    font-size: 3rem;
+}
+
+.contact-info p {
+    margin: 12px 0 25px;
+}
+
+.contact-info h3 {
+    font: 800 0.95rem Manrope, sans-serif;
+    margin-top: 22px;
+}
+
+.contact-info a {
+    display: block;
+    color: var(--green-dark);
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   14. FAQ SECTION
+   ========================================== */
+
+.faq {
+    max-width: 850px;
+    margin: auto;
+}
+
+.faq details {
+    background: #fff;
+    padding: 23px 28px;
+    border-radius: 15px;
+    margin-bottom: 14px;
+    border: 1px solid var(--line);
+}
+
+.faq summary {
+    cursor: pointer;
+    font-weight: 800;
+}
+
+.faq p {
+    margin-top: 15px;
+    color: var(--muted);
+}
+
+
+/* ==========================================
+   15. FOOTER
+   ========================================== */
+
+.footer {
+    background: #203047;
+    color: #cbd6df;
+    padding: 55px 0 20px;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 320px;
+}
+
+.footer .logo,
+.footer h3 {
+    color: white;
+}
+
+.footer h3 {
+    font-size: 1rem;
+    margin-bottom: 6px;
+}
+
+.footer a:hover {
+    color: #ffc344;
+}
+
+.copyright {
+    border-top: 1px solid #405267;
+    margin-top: 45px;
+    padding-top: 18px;
+    font-size: 0.85rem;
+    color: #acbdc9;
+}
+
+
+/* ==========================================
+   16. TABLET RESPONSIVE DESIGN
+   Screens up to 1024px
+   ========================================== */
+
+@media (max-width: 1024px) {
+
+    .section {
+        padding: 70px 0;
+    }
+
+    .hero-inner {
+        gap: 35px;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .card {
+        width: calc((100% - 24px) / 2);
+    }
+
+    .feature {
+        width: calc((100% - 28px) / 2);
+    }
+
+    .header-action {
+        display: none;
+    }
+
+    .course-row {
+        gap: 30px;
+    }
+
+}
+
+
+/* ==========================================
+   17. MOBILE RESPONSIVE DESIGN
+   Screens up to 767px
+   ========================================== */
+
+@media (max-width: 767px) {
+
+    /* Header */
+
+    .header-inner {
+        height: 68px;
+    }
+
+    .logo {
+        font-size: 1.1rem;
+    }
+
+    /* Burger menu */
+
+    .burger {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 10px;
+        cursor: pointer;
+    }
+
+    .burger span {
+        display: block;
+        width: 27px;
+        height: 3px;
+        border-radius: 2px;
+        background: var(--dark);
+    }
+
+    .nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 10px 20px #0001;
+    }
+
+    .nav-list {
+        width: 90%;
+        margin: auto;
+        flex-direction: column;
+        gap: 0;
+        padding: 10px 0 20px;
+    }
+
+    .nav-link {
+        display: block;
+        padding: 12px 0;
+    }
+
+    /* Меню открывается классом .open из js/common.js (R1) */
+    .nav.open {
+        display: block;
+    }
+
+    .burger span {
+        transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .burger.open span:first-child {
+        transform: translateY(9px) rotate(45deg);
+    }
+
+    .burger.open span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .burger.open span:last-child {
+        transform: translateY(-9px) rotate(-45deg);
+    }
+
+    /* На телефоне кнопка темы прижимается к бургеру */
+    .theme-toggle {
+        margin-left: auto;
+    }
+
+    /* General sections */
+
+    .section {
+        padding: 48px 0;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+        margin-bottom: 25px;
+    }
+
+    /* Hero */
+
+    .hero {
+        min-height: auto;
+        padding: 50px 0;
+    }
+
+    .hero-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .hero-art {
+        width: 100%;
+        flex: auto;
+        height: 300px;
+    }
+
+    .art-owl {
+        font-size: 8rem;
+        left: 25%;
+        top: 20%;
+    }
+
+    .art-book {
+        font-size: 2.5rem;
+    }
+
+    .art-bubble {
+        font-size: 0.8rem;
+    }
+
+    /* Cards and features */
+
+    .card,
+    .feature {
+        width: 100%;
+    }
+
+    /* Page header */
+
+    .page-header {
+        padding: 50px 0;
+    }
+
+    .page-header h1 {
+        font-size: 1.8rem;
+    }
+
+    /* Learning steps */
+
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    /* Courses */
+
+    .course-row,
+    .course-row.reverse {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 25px;
+        margin-bottom: 55px;
+    }
+
+    .course-illustration {
+        height: 240px;
+        flex: auto;
+        font-size: 7rem;
+    }
+
+    .course-copy h3 {
+        font-size: 1.25rem;
+    }
+
+    /* Contacts */
+
+    .contacts {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 25px;
+    }
+
+    .contact-info {
+        order: -1;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .contact-form .button {
+        width: 100%;
+    }
+
+    /* Footer */
+
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+
+    .footer-col {
+        align-items: center;
+    }
+
+    .copyright {
+        text-align: center;
+    }
+
+}
+
+/* PRACTICE QUIZZES */
+.quiz-intro { margin-bottom: 24px; color: var(--muted); }
+.quiz-card { background: white; border: 1px solid var(--line); border-radius: 22px; padding: 30px; max-width: 850px; }
+.quiz-question { border: 0; border-bottom: 1px solid var(--line); padding: 0 0 22px; margin: 0 0 24px; min-width: 0; }
+.quiz-question legend { font-weight: 800; font-size: 1.08rem; margin-bottom: 12px; }
+.quiz-option { display: block; padding: 9px 12px; margin: 5px 0; border-radius: 10px; cursor: pointer; }
+.quiz-option:hover { background: var(--soft); }
+.quiz-option input { accent-color: var(--green-dark); margin-right: 8px; }
+.quiz-answers { background: var(--soft); border-radius: 12px; padding: 16px 20px; }
+.quiz-answers summary { cursor: pointer; font-weight: 800; color: var(--green-dark); }
+.quiz-answers p { margin-top: 10px; }
+@media (max-width: 767px) { .quiz-card { padding: 20px; } }
+
+/* Автоматическая проверка практики */
+.quiz-check { margin-top: 8px; }
+.quiz-result { margin-top: 18px; font-weight: 800; font-size: 1.05rem; }
+.quiz-option.correct-answer { background: #d7f5df; border: 1px solid #48b86a; }
+.quiz-option.wrong-answer { background: #ffe0df; border: 1px solid #dc6666; }
+
+
+/* ==========================================
+   MIDTERM 2 — СТИЛИ ДЛЯ JAVASCRIPT-ФУНКЦИЙ
+   ========================================== */
+
+/* Общие вспомогательные классы */
+.hidden {
+    display: none !important;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ---------- R3: каталог курсов ---------- */
+.catalog-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.catalog-search,
+.catalog-sort {
+    border: 1px solid #c8d9d0;
+    border-radius: 40px;
+    padding: 12px 18px;
+    font: 1rem Manrope, sans-serif;
+    background: white;
+    color: var(--dark);
+}
+
+.catalog-search {
+    flex: 1 1 260px;
+    min-width: 0;
+}
+
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filter-button {
+    border: 1px solid var(--line);
+    background: white;
+    color: var(--dark);
+    border-radius: 40px;
+    padding: 10px 18px;
+    font: 700 0.95rem Manrope, sans-serif;
+    cursor: pointer;
+}
+
+.filter-button:hover {
+    border-color: var(--green);
+}
+
+.filter-button.active {
+    background: var(--green-dark);
+    border-color: var(--green-dark);
+    color: white;
+}
+
+.catalog-count {
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+.card-info {
+    font-weight: 800;
+    color: var(--dark);
+}
+
+.empty-message {
+    text-align: center;
+    padding: 40px 20px;
+    font-weight: 800;
+    color: var(--muted);
+    background: var(--soft);
+    border-radius: 22px;
+}
+
+/* ---------- R4: форма ---------- */
+.error-message {
+    min-height: 1.3em;
+    margin-top: 6px;
+    color: #d64545;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.form-field input.invalid {
+    border-color: #d64545;
+    background: #fff5f5;
+}
+
+.form-alert {
+    margin-top: 20px;
+    padding: 16px 20px;
+    border-radius: 14px;
+    font-weight: 800;
+}
+
+.form-alert.success {
+    background: #d7f5df;
+    border: 1px solid var(--green);
+    color: #1c5e34;
+}
+
+.form-alert.error {
+    background: #fde8e8;
+    border: 1px solid #d64545;
+    color: #9b2c2c;
+}
+
+.button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* Ошибка загрузки курсов с сервера */
+.catalog-count.load-error {
+    padding: 16px 20px;
+    border-radius: 14px;
+    background: #fde8e8;
+    color: #9b2c2c;
+    font-weight: 800;
+}
+
+.filter-button:disabled,
+.catalog-search:disabled,
+.catalog-sort:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Счётчик символов */
+.char-counter {
+    margin-top: 6px;
+    text-align: right;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.char-counter.warning {
+    color: #d64545;
+    font-weight: 800;
+}
+
+/* ---------- Аккордеон FAQ ---------- */
+.faq-item {
+    background: #fff;
+    border-radius: 15px;
+    margin-bottom: 14px;
+    border: 1px solid var(--line);
+    overflow: hidden;
+}
+
+.faq-question {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 23px 28px;
+    border: 0;
+    background: none;
+    color: var(--dark);
+    font: 800 1rem Manrope, sans-serif;
+    text-align: left;
+    cursor: pointer;
+}
+
+.faq-question::after {
+    content: "+";
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--green-dark);
+    transition: transform 0.2s;
+}
+
+.faq-item.open .faq-question::after {
+    transform: rotate(45deg);
+}
+
+.faq-answer {
+    display: none;
+    padding: 0 28px 23px;
+    color: var(--muted);
+}
+
+.faq-item.open .faq-answer {
+    display: block;
+}
+
+/* ---------- Кнопка «наверх» ---------- */
+.scroll-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 20;
+    width: 50px;
+    height: 50px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--green-dark);
+    color: white;
+    font-size: 1.4rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 20px #0003;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+}
+
+.scroll-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+@media (max-width: 767px) {
+    .catalog-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .catalog-search {
+        flex: none;
+    }
+
+    .faq-question {
+        padding: 18px 20px;
+    }
+
+    .faq-answer {
+        padding: 0 20px 18px;
+    }
+
+    .scroll-top {
+        right: 16px;
+        bottom: 16px;
+        width: 44px;
+        height: 44px;
+    }
+}
+
+/* ---------- R2: тёмная тема ----------
+   Класс .dark добавляет js/common.js на <body>.
+   Меняем переменные цвета и белые фоны. */
+body.dark {
+    --dark: #e7eef5;
+    --muted: #a7b6c4;
+    --bg: #111a24;
+    --line: #2b3b4d;
+    --soft: #1a2633;
+    --green: #5fcf86;
+    --green-dark: #6fdc95;
+    --surface: #182330;
+}
+
+body.dark .header,
+body.dark .card,
+body.dark .faq-item,
+body.dark .faq details,
+body.dark .quiz-card,
+body.dark .step,
+body.dark .art-bubble,
+body.dark .filter-button,
+body.dark .catalog-search,
+body.dark .catalog-sort,
+body.dark .form-field input,
+body.dark .form-field select,
+body.dark .form-field textarea,
+body.dark table {
+    background: var(--surface);
+    color: var(--dark);
+}
+
+body.dark .page-header {
+    background: #16242f;
+}
+
+body.dark .page-header p {
+    color: var(--muted);
+}
+
+body.dark .card-visual span {
+    background: var(--surface);
+    color: var(--dark);
+}
+
+body.dark .mint {
+    background: #1f4a35;
+}
+
+body.dark .peach {
+    background: #4d3a24;
+}
+
+body.dark .lavender {
+    background: #36325a;
+}
+
+/* Жёлтые кнопки: текст остаётся тёмным, чтобы читался */
+body.dark .button {
+    color: #203047;
+}
+
+body.dark .filter-button.active,
+body.dark th {
+    background: #228b4a;
+    color: white;
+}
+
+body.dark .form-field input.invalid {
+    background: #3a1f24;
+}
+
+body.dark .error-message,
+body.dark .char-counter.warning {
+    color: #ff8a8a;
+}
+
+body.dark .form-alert.success {
+    background: #1f4a35;
+    color: #c9f5d6;
+}
+
+body.dark .form-alert.error,
+body.dark .catalog-count.load-error {
+    background: #4a2328;
+    color: #ffc9c9;
+}
+
+body.dark .quiz-option.correct-answer {
+    background: #1f4a35;
+}
+
+body.dark .quiz-option.wrong-answer {
+    background: #4a2328;
+}
+
+@media (max-width: 767px) {
+    body.dark .nav {
+        background: var(--surface);
+    }
+}
+
+/* ==========================================
+   FINAL — АДМИН-ПАНЕЛЬ (admin.html)
+   ========================================== */
+.admin-block-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 10px;
+}
+
+.admin-block-head .section-title {
+    margin-bottom: 0;
+}
+
+.admin-status {
+    color: var(--muted);
+    margin-bottom: 16px;
+}
+
+.admin-status.load-error {
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: #fde8e8;
+    color: #9b2c2c;
+    font-weight: 800;
+}
+
+.admin-table td {
+    vertical-align: top;
+}
+
+.admin-table td:nth-child(6) {
+    min-width: 200px;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.admin-course-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+}
+
+.admin-course {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+}
+
+.admin-course-emoji {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+}
+
+.admin-course-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.admin-course-info strong {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.admin-course-info span {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.delete-button {
+    flex-shrink: 0;
+    border: 1px solid #d64545;
+    background: transparent;
+    color: #d64545;
+    border-radius: 40px;
+    padding: 9px 16px;
+    font: 800 0.9rem Manrope, sans-serif;
+    cursor: pointer;
+}
+
+.delete-button:hover {
+    background: #d64545;
+    color: white;
+}
+
+.delete-button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+body.dark .admin-course {
+    background: var(--surface);
+}
+
+body.dark .admin-status.load-error {
+    background: #4a2328;
+    color: #ffc9c9;
+}
+
+@media (max-width: 767px) {
+    .admin-course {
+        flex-wrap: wrap;
+    }
+
+    .delete-button {
+        width: 100%;
+    }
+}

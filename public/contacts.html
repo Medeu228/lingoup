@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LingoUp — изучай английский легко и интересно">
+  <title>Контакты — LingoUp</title>
+
+  <!-- Шрифты Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Основные стили -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- JavaScript (defer: код запускается после загрузки HTML) -->
+  <script src="js/common.js" defer></script>
+  <script src="js/contacts.js" defer></script>
+</head>
+
+<body>
+
+  <!-- Шапка сайта: логотип, меню и кнопка записи -->
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">🦉 LingoUp</a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Главная</a></li>
+          <li><a class="nav-link" href="courses.html">Курсы</a></li>
+          <li><a class="nav-link active" href="contacts.html">Контакты</a></li>
+          <li><a class="nav-link" href="practice.html">Практика</a></li>
+        </ul>
+      </nav>
+
+      <a class="header-action" href="contacts.html">Записаться →</a>
+
+      <!-- Кнопка смены темы (R2, js/common.js) -->
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Сменить тему">🌙</button>
+
+      <!-- Бургер-меню для телефона (R1, js/common.js) -->
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Заголовок страницы -->
+    <section class="page-header">
+      <div class="container">
+        <span class="eyebrow">Мы рядом</span>
+        <h1>Начни учиться сегодня</h1>
+        <p>Оставь заявку или напиши нам, чтобы узнать больше о курсах.</p>
+      </div>
+    </section>
+
+    <!-- Форма заявки и контактная информация -->
+    <section class="section">
+      <div class="container contacts">
+
+        <!-- Форма записи: проверяется JavaScript в js/contacts.js (R4) -->
+        <form class="contact-form" id="signup-form" novalidate>
+          <h2>Запись на курс</h2>
+          <p class="muted">Заполни форму, и мы свяжемся с тобой. Поля со звёздочкой * обязательны.</p>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="name">Имя *</label>
+              <input id="name" name="name" type="text" placeholder="Ваше имя" autocomplete="name">
+              <p class="error-message" id="name-error"></p>
+            </div>
+            <div class="form-field">
+              <label for="email">Email *</label>
+              <input id="email" name="email" type="email" placeholder="name@mail.kz" autocomplete="email">
+              <p class="error-message" id="email-error"></p>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="level">Интересующий уровень</label>
+              <select id="level" name="level">
+                <option>A1 — Начальный</option>
+                <option>A2–B1 — Средний</option>
+                <option>B2–C1 — Продвинутый</option>
+                <option>Не знаю свой уровень</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="start-date">Дата первого урока *</label>
+              <input id="start-date" name="start-date" type="date">
+              <p class="error-message" id="start-date-error"></p>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="message">Комментарий</label>
+            <textarea id="message" name="message" rows="5" maxlength="300" placeholder="Расскажите о своей цели"></textarea>
+            <!-- Счётчик символов (js/contacts.js) -->
+            <p class="char-counter" id="char-counter">0 / 300</p>
+          </div>
+
+          <button class="button" type="submit">Отправить заявку →</button>
+
+          <!-- Сообщение об успехе или ошибке сервера (js/contacts.js) -->
+          <p class="form-alert hidden" id="form-alert" role="status"></p>
+        </form>
+
+        <!-- Боковая колонка с контактами -->
+        <aside class="contact-info">
+          <div class="info-icon">💌</div>
+          <h2>Есть вопросы?</h2>
+          <p>Мы с радостью расскажем о формате занятий и поможем выбрать уровень.</p>
+
+          <h3>Электронная почта</h3>
+          <a href="mailto:hello@lingoup.example">hello@lingoup.example</a>
+
+          <h3>Социальные сети</h3>
+          <a href="https://instagram.com/">Instagram ↗</a>
+          <a href="https://t.me/">Telegram ↗</a>
+
+          <p class="muted">Контакты приведены для примера.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Частые вопросы: аккордеон на JavaScript (js/contacts.js) -->
+    <section class="section section-light">
+      <div class="container">
+        <h2 class="section-title">Частые вопросы</h2>
+
+        <div class="faq" id="faq">
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">Подойдёт ли курс новичку?</button>
+            <p class="faq-answer">Да! Начни с уровня A1, даже если раньше не изучал английский.</p>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">Сколько времени нужно уделять занятиям?</button>
+            <p class="faq-answer">Для начала достаточно 15–20 минут регулярной практики в день.</p>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">Как выбрать подходящий уровень?</button>
+            <p class="faq-answer">Пройди тест на странице «Практика» или опиши свой опыт в форме, и мы поможем подобрать программу.</p>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">Можно ли сменить курс после начала?</button>
+            <p class="faq-answer">Да, в течение первых двух недель можно перейти на другой уровень без доплаты.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Подвал сайта: описание, ссылки на страницы и контакты -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <a class="logo" href="index.html">🦉 LingoUp</a>
+        <p>Английский каждый день — маленькими шагами к большой цели.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Страницы</h3>
+        <a href="index.html">Главная</a>
+        <a href="courses.html">Курсы</a>
+        <a href="contacts.html">Контакты</a>
+        <a href="practice.html">Практика</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Связаться</h3>
+        <a href="mailto:hello@lingoup.example">hello@lingoup.example</a>
+        <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://t.me/" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </div>
+
+    <div class="container copyright">© 2026 LingoUp. Учебный проект. Контакты и цены демонстрационные.</div>
+  </footer>
+
+</body>
+
+</html>

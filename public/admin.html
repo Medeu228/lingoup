@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LingoUp — изучай английский легко и интересно">
+  <title>Админ-панель — LingoUp</title>
+  <!-- Служебная страница: поисковики её не показывают -->
+  <meta name="robots" content="noindex">
+
+  <!-- Шрифты Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Основные стили -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- JavaScript (defer: код запускается после загрузки HTML) -->
+  <script src="js/common.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+
+<body>
+
+  <!-- Шапка сайта: логотип, меню и кнопка записи -->
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">🦉 LingoUp</a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Главная</a></li>
+          <li><a class="nav-link" href="courses.html">Курсы</a></li>
+          <li><a class="nav-link" href="contacts.html">Контакты</a></li>
+          <li><a class="nav-link" href="practice.html">Практика</a></li>
+        </ul>
+      </nav>
+
+      <a class="header-action" href="contacts.html">Записаться →</a>
+
+      <!-- Кнопка смены темы (R2, js/common.js) -->
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Сменить тему">🌙</button>
+
+      <!-- Бургер-меню для телефона (R1, js/common.js) -->
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Заголовок страницы. Ссылки на неё нет в меню сайта: адрес /admin.html -->
+    <section class="page-header">
+      <div class="container">
+        <span class="eyebrow">Только для команды LingoUp</span>
+        <h1>Админ-панель</h1>
+        <p>Заявки посетителей, добавление и удаление курсов. Все данные хранятся в базе PostgreSQL.</p>
+      </div>
+    </section>
+
+    <!-- Блок 1: заявки с формы на contacts.html (GET /api/applications) -->
+    <section class="section admin-block" id="applications">
+      <div class="container">
+        <div class="admin-block-head">
+          <h2 class="section-title">Заявки посетителей</h2>
+          <button class="filter-button" id="refresh-applications" type="button">↻ Обновить</button>
+        </div>
+        <p class="admin-status" id="applications-status" aria-live="polite"></p>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>№</th>
+                <th>Имя</th>
+                <th>Email</th>
+                <th>Уровень</th>
+                <th>Первый урок</th>
+                <th>Комментарий</th>
+                <th>Отправлена</th>
+              </tr>
+            </thead>
+            <tbody id="applications-list"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок 2: форма добавления курса (POST /api/courses) -->
+    <section class="section section-light admin-block" id="add-course">
+      <div class="container">
+        <form class="contact-form" id="course-form" novalidate>
+          <h2>Добавить курс</h2>
+          <p class="muted">Новый курс сразу появится на странице «Курсы». Поля со звёздочкой * обязательны.</p>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="course-title">Название *</label>
+              <input id="course-title" type="text" maxlength="100" placeholder="Например, Movie English">
+            </div>
+            <div class="form-field">
+              <label for="course-emoji">Эмодзи</label>
+              <input id="course-emoji" type="text" maxlength="4" placeholder="🎬">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="course-level">Уровень *</label>
+              <select id="course-level">
+                <option>A1</option>
+                <option>A2</option>
+                <option>B1</option>
+                <option>B2</option>
+                <option>C1</option>
+                <option>C2</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="course-category">Группа в фильтре *</label>
+              <select id="course-category">
+                <option value="beginner">Начальный</option>
+                <option value="intermediate">Средний</option>
+                <option value="advanced">Продвинутый</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="course-price">Цена, ₸ в месяц *</label>
+              <input id="course-price" type="number" min="1" step="1" placeholder="20000">
+            </div>
+            <div class="form-field">
+              <label for="course-lessons">Уроков *</label>
+              <input id="course-lessons" type="number" min="1" step="1" placeholder="24">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="course-color">Цвет карточки</label>
+              <select id="course-color">
+                <option value="mint">Мятный</option>
+                <option value="peach">Персиковый</option>
+                <option value="lavender">Лавандовый</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="course-description">Описание *</label>
+              <input id="course-description" type="text" maxlength="200" placeholder="Коротко о курсе">
+            </div>
+          </div>
+
+          <button class="button" type="submit">Добавить курс →</button>
+          <p class="form-alert hidden" id="course-alert" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Блок 3: все курсы с кнопкой «Удалить» (DELETE /api/courses/:id) -->
+    <section class="section admin-block" id="manage-courses">
+      <div class="container">
+        <h2 class="section-title">Курсы на сайте</h2>
+        <p class="admin-status" id="courses-status" aria-live="polite"></p>
+        <ul class="admin-course-list" id="admin-course-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <a class="logo" href="index.html">🦉 LingoUp</a>
+        <p>Английский каждый день — маленькими шагами к большой цели.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Страницы</h3>
+        <a href="index.html">Главная</a>
+        <a href="courses.html">Курсы</a>
+        <a href="contacts.html">Контакты</a>
+        <a href="practice.html">Практика</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Связаться</h3>
+        <a href="mailto:hello@lingoup.example">hello@lingoup.example</a>
+        <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://t.me/" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </div>
+
+    <div class="container copyright">© 2026 LingoUp. Учебный проект. Контакты и цены демонстрационные.</div>
+  </footer>
+
+</body>
+
+</html>
